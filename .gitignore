@@ -1,0 +1,21 @@
+# Virtual Environment
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Environment dan rahasia
+.env
+.env.*
+
+# Database
+db.sqlite3
+
+# File hasil generate
+staticfiles/
+media/
+
+# Editor
+.vscode/

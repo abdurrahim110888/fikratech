@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}SIM Madrasah{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <style>:root { --green: {{ sekolah.warna|default:'#42b549' }}; }</style>
+</head>
+<body>
+  {% if user.is_authenticated %}
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="{% url 'dashboard' %}" class="logo">🕌 {{ sekolah.nama|default:'Fikratech' }}</a>
+      <input class="search" type="text" placeholder="Cari siswa, guru, materi...">
+      <div class="nav-right">
+        <div class="avatar">{{ user.username|slice:":1"|upper }}</div>
+        <span class="nav-name">{{ user.get_full_name|default:user.username }}</span>
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button class="btn-out" type="submit">Keluar</button>
+        </form>
+      </div>
+    </div>
+  </header>
+  {% if mode_pengembang %}
+  <div class="banner-dev">
+    <span>Mode pengembang: melihat <b>{{ sekolah.nama }}</b></span>
+    <form method="post" action="{% url 'pengembang:keluar' %}">{% csrf_token %}
+      <button type="submit">← Panel Pengembang</button>
+    </form>
+  </div>
+  {% endif %}
+  {% endif %}
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

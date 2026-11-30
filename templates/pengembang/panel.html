@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="panel">
+  <aside class="sidebar">
+    <a href="{% url 'pengembang:dashboard' %}" class="{% if menu == 'dashboard' %}on{% endif %}">📊 Dashboard</a>
+    <a href="{% url 'pengembang:sekolah' %}" class="{% if menu == 'sekolah' %}on{% endif %}">🏫 Data Sekolah</a>
+    <a href="/admin/core/paket/">📦 Paket Langganan</a>
+    <a href="/admin/core/fitur/">🧩 Manajemen Fitur</a>
+    <a href="{% url 'pengembang:segera' 'pembayaran' %}" class="{% if menu == 'pembayaran' %}on{% endif %}">💳 Pembayaran</a>
+    <a href="/admin/accounts/user/">👥 Pengguna</a>
+    <a href="{% url 'pengembang:segera' 'monitoring' %}" class="{% if menu == 'monitoring' %}on{% endif %}">🖥️ Monitoring Server</a>
+    <a href="{% url 'pengembang:segera' 'backup' %}" class="{% if menu == 'backup' %}on{% endif %}">💾 Backup & Restore</a>
+  </aside>
+  <section class="panel-main">{% block panel %}{% endblock %}</section>
+</div>
+{% endblock %}

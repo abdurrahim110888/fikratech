@@ -1,0 +1,11 @@
+{% extends 'pengembang/panel.html' %}
+{% block panel %}
+<h3 class="section-title" style="margin-top:0">Statistik Seluruh Sekolah</h3>
+<div class="stat-grid">
+  <div class="stat"><b>{{ total }}</b><span>Total Sekolah</span></div>
+  <div class="stat"><b>{{ aktif }}</b><span>Langganan Aktif</span></div>
+  <div class="stat warn"><b>{{ hampir }}</b><span>Habis ≤ 30 Hari</span></div>
+  <div class="stat bad"><b>{{ kedaluwarsa }}</b><span>Kedaluwarsa</span></div>
+  <div class="stat"><b>{{ total_user }}</b><span>Total Pengguna</span></div>
+</div>
+{% endblock %}

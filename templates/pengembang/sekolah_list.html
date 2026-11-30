@@ -1,0 +1,27 @@
+{% extends 'pengembang/panel.html' %}
+{% block panel %}
+<div class="bar">
+  <h3 class="section-title" style="margin:0">Data Sekolah</h3>
+  <a href="/admin/core/sekolah/add/" class="btn-main small">+ Sekolah Baru</a>
+</div>
+<form method="get" class="bar">
+  <input class="search" name="q" value="{{ q }}" placeholder="Cari nama sekolah...">
+</form>
+
+{% for s in data %}
+<form method="post" action="{% url 'pengembang:masuk' s.pk %}">
+  {% csrf_token %}
+  <button type="submit" class="school-row">
+    <div class="school-logo">{% if s.logo %}<img src="{{ s.logo.url }}" alt="">{% else %}🏫{% endif %}</div>
+    <div class="school-info">
+      <b>{{ s.nama }}</b>
+      <small>{{ s.get_jenis_display }} · Paket {{ s.paket.nama }} · {{ s.jml_user }} pengguna</small>
+      <small>Berlaku sampai {{ s.berlaku_sampai|date:"d M Y" }}</small>
+    </div>
+    {% if s.langganan_aktif %}<span class="tag ok">Aktif</span>{% else %}<span class="tag off">Nonaktif</span>{% endif %}
+  </button>
+</form>
+{% empty %}
+<p class="muted">Belum ada sekolah. Klik "+ Sekolah Baru".</p>
+{% endfor %}
+{% endblock %}

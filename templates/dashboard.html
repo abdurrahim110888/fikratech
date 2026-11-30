@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="hero">
+  <div>
+    <h2>Halo, {{ user.get_full_name|default:user.username }} 👋</h2>
+    <p>Selamat datang di SIM Madrasah</p>
+  </div>
+  <span class="badge">{{ user.get_role_display }}</span>
+</section>
+
+<h3 class="section-title">Menu Utama</h3>
+<section class="menu-grid">
+
+  {% if user.role == 'superadmin' %}
+    <a href="/admin/accounts/user/" class="menu-card"><div class="icon">👥</div><p>Kelola User</p></a>
+    <a href="#" class="menu-card"><div class="icon">📅</div><p>Tahun Ajaran</p></a>
+    <a href="#" class="menu-card"><div class="icon">🏫</div><p>Kelas</p></a>
+    <a href="#" class="menu-card"><div class="icon">📚</div><p>Mata Pelajaran</p></a>
+    <a href="#" class="menu-card"><div class="icon">👨‍🏫</div><p>Data Guru</p></a>
+    <a href="#" class="menu-card"><div class="icon">🎓</div><p>Data Siswa</p></a>
+
+  {% elif user.role == 'guru_mapel' %}
+    <a href="#" class="menu-card"><div class="icon">📝</div><p>Silabus</p></a>
+    <a href="#" class="menu-card"><div class="icon">📖</div><p>Materi Ajar</p></a>
+    <a href="#" class="menu-card"><div class="icon">🗓️</div><p>Jadwal Mengajar</p></a>
+    <a href="#" class="menu-card"><div class="icon">✅</div><p>Input Nilai</p></a>
+
+  {% elif user.role == 'guru_wali' %}
+    <a href="#" class="menu-card"><div class="icon">🏠</div><p>Kelas Perwalian</p></a>
+    <a href="#" class="menu-card"><div class="icon">✅</div><p>Input Nilai</p></a>
+    <a href="#" class="menu-card"><div class="icon">🖨️</div><p>Cetak Raport</p></a>
+    <a href="#" class="menu-card"><div class="icon">🕐</div><p>Absensi Siswa</p></a>
+
+  {% else %}
+    <div class="menu-card"><div class="icon">🚧</div><p>Menu segera hadir</p></div>
+  {% endif %}
+
+</section>
+{% endblock %}
