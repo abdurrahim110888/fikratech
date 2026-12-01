@@ -27,7 +27,13 @@
   </div>
 </div>
 
-<h3 class="section-title">Daftar Server Sekolah</h3>
+<div class="bar">
+  <h3 class="section-title">Daftar Server Sekolah</h3>
+
+  <a href="{% url 'pengembang:server_tambah' %}" class="btn btn-primary">
+    + Tambah Server
+  </a>
+</div>
 
 {% for s in data %}
 <div class="school-row">
@@ -39,6 +45,13 @@
     <small>Spesifikasi: {{ s.cpu|default:"-" }} CPU · {{ s.ram|default:"-" }} RAM · {{ s.storage|default:"-" }} Storage</small>
   </div>
 
+    {% if s.status_koneksi == 'online' %}
+  <div>
+    <a href="{% url 'pengembang:server_edit' s.pk %}" class="btn btn-primary">
+      Edit
+    </a>
+
+    {% if s.status_koneksi == 'online' %}  <div>
   <div>
     {% if s.status_koneksi == 'online' %}
       <span class="tag ok">Online</span>
