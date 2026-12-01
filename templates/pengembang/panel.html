@@ -4,6 +4,7 @@
   <aside class="sidebar">
     <a href="{% url 'pengembang:dashboard' %}" class="{% if menu == 'dashboard' %}on{% endif %}">📊 Dashboard</a>
     <a href="{% url 'pengembang:sekolah' %}" class="{% if menu == 'sekolah' %}on{% endif %}">🏫 Data Sekolah</a>
+    <a href="{% url 'pengembang:server' %}" class="{% if menu == 'server' %}on{% endif %}">🖥️ Manajemen VPS</a
     <a href="/admin/core/paket/">📦 Paket Langganan</a>
     <a href="/admin/core/fitur/">🧩 Manajemen Fitur</a>
     <a href="{% url 'pengembang:segera' 'pembayaran' %}" class="{% if menu == 'pembayaran' %}on{% endif %}">💳 Pembayaran</a>

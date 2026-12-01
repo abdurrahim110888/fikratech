@@ -1,0 +1,67 @@
+{% extends 'pengembang/panel.html' %}
+
+{% block panel %}
+<div class="bar">
+  <h3 class="section-title" style="margin:0">Manajemen VPS Sekolah</h3>
+  <span class="tag">{{ total_server }} Server</span>
+</div>
+
+<div class="bar">
+  <div class="school-row">
+    <div class="school-info">
+      <b>{{ total_server }}</b>
+      <small>Total Server</small>
+    </div>
+    <div class="school-info">
+      <b>{{ online }}</b>
+      <small>Online</small>
+    </div>
+    <div class="school-info">
+      <b>{{ offline }}</b>
+      <small>Offline</small>
+    </div>
+    <div class="school-info">
+      <b>{{ belum }}</b>
+      <small>Belum Diinstal</small>
+    </div>
+  </div>
+</div>
+
+<h3 class="section-title">Daftar Server Sekolah</h3>
+
+{% for s in data %}
+<div class="school-row">
+  <div class="school-info">
+    <b>{{ s.sekolah.nama }}</b>
+    <small>Provider: {{ s.provider }}</small>
+    <small>IP Publik: {{ s.ip_public|default:"Belum diisi" }}</small>
+    <small>Domain: {{ s.domain|default:"Belum diisi" }}</small>
+    <small>Spesifikasi: {{ s.cpu|default:"-" }} CPU · {{ s.ram|default:"-" }} RAM · {{ s.storage|default:"-" }} Storage</small>
+  </div>
+
+  <div>
+    {% if s.status_koneksi == 'online' %}
+      <span class="tag ok">Online</span>
+    {% elif s.status_koneksi == 'offline' %}
+      <span class="tag off">Offline</span>
+    {% else %}
+      <span class="tag">Belum Terhubung</span>
+    {% endif %}
+
+    <br>
+
+    {% if s.status_instalasi == 'berhasil' %}
+      <span class="tag ok">Instalasi Berhasil</span>
+    {% elif s.status_instalasi == 'gagal' %}
+      <span class="tag off">Instalasi Gagal</span>
+    {% elif s.status_instalasi == 'proses' %}
+      <span class="tag">Sedang Diinstal</span>
+    {% else %}
+      <span class="tag">Belum Diinstal</span>
+    {% endif %}
+  </div>
+</div>
+{% empty %}
+<p class="muted">Belum ada server VPS yang terdaftar.</p>
+{% endfor %}
+{% endblock %}

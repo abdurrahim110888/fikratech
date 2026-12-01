@@ -7,5 +7,6 @@ urlpatterns = [
     path('sekolah/', views.sekolah_list, name='sekolah'),
     path('sekolah/<int:pk>/masuk/', views.masuk_sekolah, name='masuk'),
     path('keluar-sekolah/', views.keluar_sekolah, name='keluar'),
+    path('server/', views.server_list, name='server'),
     path('segera/<slug:nama>/', views.segera, name='segera'),
 ]

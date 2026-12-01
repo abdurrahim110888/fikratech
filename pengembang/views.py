@@ -1,3 +1,4 @@
+from .models import ServerSekolah
 from datetime import timedelta
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.db.models import Count
@@ -61,3 +62,16 @@ def segera(request, nama):
     judul = {'pembayaran': 'Pembayaran', 'monitoring': 'Monitoring Server',
              'backup': 'Backup & Restore'}.get(nama, 'Fitur')
     return render(request, 'pengembang/segera.html', {'menu': nama, 'judul': judul})
+@login_required
+@pemilik
+def server_list(request):
+    data = ServerSekolah.objects.select_related('sekolah').all().order_by('-diperbarui')
+
+    return render(request, 'pengembang/server_list.html', {
+        'menu': 'server',
+        'data': data,
+        'total_server': data.count(),
+        'online': data.filter(status_koneksi='online').count(),
+        'offline': data.filter(status_koneksi='offline').count(),
+        'belum': data.filter(status_instalasi='belum').count(),
+    })
